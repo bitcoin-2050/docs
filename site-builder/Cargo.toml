@@ -1,0 +1,18 @@
+[package]
+name = "bitcoin2050-docs-site-builder"
+description = "Turns the pages mdBook writes into the site of the guide."
+version.workspace = true
+authors.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+homepage.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+# The structured data of each page is JSON: written, then read again to check the page.
+serde_json = "1"
+
+[lints]
+workspace = true

@@ -1,0 +1,46 @@
+#!/bin/bash
+# Copyright 2026 Mounir R'Quiba
+# SPDX-License-Identifier: Apache-2.0
+#
+# Stands before the real program in the PATH of a page. The reader starts the node in a terminal of its
+# own; here it goes to the background, on a port nobody uses, without any peer. This returns when the
+# node answers, or prints why it left.
+real=$NODE_PROGRAMS/bitcoin2050d
+is_on_its_own=no
+same_for_the_client=()
+for argument in "$@"; do
+  case $argument in
+    -help | -version) exec "$real" "$@" ;;
+    -regtest) is_on_its_own=yes ;;
+    # A signet that any block satisfies is a network of the page's own too, and so is a chain that a file describes.
+    -datadir=*) grep -qsxE 'regtest=1|signetchallenge=51|chainfile=.+' "${argument#-datadir=}/bitcoin.conf" && is_on_its_own=yes ;;
+  esac
+  case $argument in
+    -regtest | -datadir=* | -conf=* | -rpccookiefile=*) same_for_the_client+=("$argument") ;;
+  esac
+done
+# The real network is not for a test: the node is not even started.
+if [ "$is_on_its_own" = no ]; then
+  echo "a page plays its commands on regtest only"
+  exit 1
+fi
+
+# A second node beside the first: the page shows how it is refused.
+if [ -f "$RESULTS/node.pid" ] && kill -0 "$(cat "$RESULTS/node.pid")" 2> /dev/null; then
+  exec "$real" -connect=0 -listen=0 -rpcport="$NODE_RPC_PORT" "$@" 2>&1 > /dev/null
+fi
+
+"$real" -connect=0 -listen=0 -rpcport="$NODE_RPC_PORT" "$@" > "$RESULTS/node.log" 2> "$RESULTS/node.errors" &
+node=$!
+echo "$node" > "$RESULTS/node.pid"
+while kill -0 "$node" 2> /dev/null; do
+  if "$NODE_PROGRAMS/bitcoin2050-cli" -rpcport="$NODE_RPC_PORT" "${same_for_the_client[@]}" \
+    getblockcount > /dev/null 2>&1; then
+    exit 0
+  fi
+  sleep 0.1
+done
+wait "$node"
+left_with=$?
+cat "$RESULTS/node.errors"
+exit "$left_with"

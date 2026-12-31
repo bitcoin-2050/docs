@@ -1,0 +1,44 @@
+[package]
+name = "bitcoin2050-docs-examples-check"
+description = "Compiles and runs every Rust example of the guide."
+version.workspace = true
+authors.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+homepage.workspace = true
+repository.workspace = true
+publish = false
+
+# What the miner of the section about the node uses, a program of its own.
+[dependencies]
+bitcoin2050-consensus = "1.0.0"
+bitcoin2050-ipc = "1.0.0"
+bitcoin2050-primitives = "1.0.0"
+
+# What the other examples use. A page that needs another crate adds it here.
+[dev-dependencies]
+bitcoin2050-docs-site-builder = { path = "../site-builder" }
+bitcoin2050-block-codec = "1.0.0"
+bitcoin2050-block-files = { version = "1.0.0", features = ["spent-coins"] }
+bitcoin2050-block-template = "1.0.0"
+bitcoin2050-compact-encoding = "1.0.0"
+bitcoin2050-mempool-cluster = "1.0.0"
+bitcoin2050-miniscript = "1.0.0"
+bitcoin2050-obfuscation = "1.0.0"
+bitcoin2050-p2p = "1.0.0"
+bitcoin2050-p521-schnorr = { version = "1.0.0", features = ["tweak", "derivation", "musig2", "adaptor", "frost"] }
+bitcoin2050-partial-archives = "1.0.0"
+bitcoin2050-private-line = { version = "1.0.0", features = ["fast-signatures"] }
+bitcoin2050-script = "1.0.0"
+bitcoin2050-shrincs = "1.0.0"
+bitcoin2050-snapshot = "1.0.0"
+bitcoin2050-swiftsync = "1.0.0"
+bitcoin2050-timed-stream = "1.0.0"
+bitcoin2050-utxo-store = "1.0.0"
+bitcoin2050-validation = "1.0.0"
+bitcoin2050-zmtp = "1.0.0"
+bitcoin2050-zstd = "1.0.0"
+
+[lints]
+workspace = true

@@ -1,0 +1,27 @@
+[book]
+title = "Bitcoin 2050 documentation"
+authors = ["Mounir R'Quiba"]
+language = "en"
+src = "guide"
+
+[build]
+build-dir = "target/book"
+create-missing = false
+
+[output.html]
+theme = "theme"
+additional-css = ["theme/guide.css"]
+additional-js = ["theme/guide.js"]
+smart-punctuation = false
+no-section-label = true
+
+[output.html.print]
+enable = false
+
+[output.html.playground]
+runnable = false
+copyable = false
+
+[output.html.search]
+limit-results = 12
+heading-split-level = 2

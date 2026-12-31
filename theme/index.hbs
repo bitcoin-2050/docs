@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="{{ language }}">
+  <head>
+    <meta charset="utf-8">
+    <!-- page: head -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="referrer" content="same-origin">
+    <meta name="color-scheme" content="dark light">
+    <meta name="theme-color" content="#0a0d14">
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+    <link rel="icon" href="/icon-48.png" type="image/png" sizes="48x48">
+    <link rel="icon" href="/icon-96.png" type="image/png" sizes="96x96">
+    <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
+    <link rel="icon" href="/icon-512.png" type="image/png" sizes="512x512">
+    <link rel="icon" href="/logo.svg" type="image/svg+xml" sizes="any">
+    <link rel="apple-touch-icon" href="/touch-icon.png" sizes="180x180">
+    <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="{{ resource "theme/guide.css" }}">
+    <script>
+      // Before the page is drawn, or a reader who chose the light colours sees a dark flash.
+      try {
+        const kept = localStorage.getItem('theme');
+        if (kept === 'light' || kept === 'dark') document.documentElement.dataset.theme = kept;
+      } catch (refused) { /* No storage: the colours of the system are used. */ }
+    </script>
+    <script src="{{ resource "theme/guide.js" }}" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to the text</a>
+    <header class="top">
+      <div class="top-row">
+        <a class="logo" href="/" aria-label="Bitcoin 2050 documentation, first page">
+          <img src="/logo.svg" alt="" width="34" height="34">
+          <span class="wordmark">BITCOIN <span>2050</span></span>
+          <span class="tag">docs</span>
+        </a>
+        <button class="search-button" type="button" data-search-open hidden>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span>Search</span><kbd>/</kbd>
+        </button>
+        <nav class="top-links" aria-label="Project">
+          <a href="https://bitcoin2050.org">bitcoin2050.org</a>
+          <a href="https://github.com/bitcoin-2050">GitHub</a>
+        </nav>
+        <button class="round-button" type="button" data-theme-switch aria-label="Light or dark colours" hidden>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v2"/><path d="M14.837 16.385a6 6 0 1 1-7.223-7.222c.624-.147.97.66.715 1.248a4 4 0 0 0 5.26 5.259c.589-.255 1.396.09 1.248.715"/><path d="M16 12a4 4 0 0 0-4-4"/><path d="m19 5-1.256 1.256"/><path d="M20 12h2"/></svg>
+        </button>
+        <a class="round-button menu-button" href="#menu" aria-label="Menu">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg>
+        </a>
+      </div>
+    </header>
+    <div class="frame">
+      <nav class="side" id="menu" aria-label="Pages">
+        <a class="menu-close" href="#content">Close the menu</a>
+        <!-- page: menu -->
+      </nav>
+      <main id="content">
+        <!-- page: trail -->
+        <article>
+          {{{ content }}}
+        </article>
+        <nav class="neighbours" aria-label="Pages before and after"><!-- page: neighbours --></nav>
+        <footer>
+          <p>By Mounir R'Quiba · <a href="https://bitcoin2050.org">bitcoin2050.org</a> · An independent project.</p>
+          <p>Copyright 2026 Mounir R'Quiba.</p>
+        </footer>
+      </main>
+    </div>
+    <dialog class="search" data-search aria-label="Search the documentation" data-search-library="{{ resource "elasticlunr.min.js" }}" data-search-index="{{ resource "searchindex.js" }}">
+      <form method="dialog">
+        <input type="search" name="words" placeholder="Search the documentation" autocomplete="off" spellcheck="false" aria-label="Words to look for">
+        <button type="submit" value="close">Close</button>
+      </form>
+      <p class="search-state" role="status" data-search-state></p>
+      <ol data-search-results></ol>
+    </dialog>
+  </body>
+</html>

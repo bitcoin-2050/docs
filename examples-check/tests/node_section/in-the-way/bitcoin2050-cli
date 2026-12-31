@@ -1,0 +1,16 @@
+#!/bin/bash
+# Copyright 2026 Mounir R'Quiba
+# SPDX-License-Identifier: Apache-2.0
+#
+# The real program, sent to the node of the page. After `stop`, waits until the node has left: a reader
+# sees it leave.
+"$NODE_PROGRAMS/bitcoin2050-cli" -rpcport="$NODE_RPC_PORT" "$@"
+answered=$?
+last_argument=${*: -1}
+if [ "$last_argument" = stop ] && [ "$answered" = 0 ]; then
+  node=$(cat "$RESULTS/node.pid")
+  while kill -0 "$node" 2> /dev/null; do
+    sleep 0.1
+  done
+fi
+exit "$answered"

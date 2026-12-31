@@ -1,0 +1,14 @@
+Bitcoin 2050 documentation
+Copyright 2026 Mounir R'Quiba
+
+The site holds the work of others:
+
+- the font Inter, copyright 2016 The Inter Project Authors, under the SIL Open Font License 1.1
+  (theme/static/fonts/LICENSE-Inter.txt);
+- three icons of Lucide, under the ISC license (theme/static/LICENSE-Lucide.txt);
+- elasticlunr, copyright 2017 Oliver Nightingale and Wei Song, under the MIT license, which mdBook
+  brings and which searches the pages in the browser.
+
+The transactions of the examples come from the main chain of Bitcoin, and from two texts of the BIPs
+repository (github.com/bitcoin/bips): BIP143 by Johnson Lau and Pieter Wuille, in the public domain, and
+BIP341 by Pieter Wuille, Jonas Nick and Anthony Towns, under the BSD 3-Clause license.
