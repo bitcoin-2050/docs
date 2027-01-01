@@ -130,9 +130,11 @@ Do not leave it closed for long: once the node has deleted blocks that the walle
 Make a copy, and take it out of the volume:
 
 ```sh,no_run
-docker exec my-node bitcoin2050-cli backupwallet /home/bitcoin2050/.bitcoin-2050/savings.copy
-docker cp my-node:/home/bitcoin2050/.bitcoin-2050/savings.copy savings.copy
+docker exec my-node bitcoin2050-cli backupwallet /home/bitcoin2050/.bitcoin-2050/savings.copy && \
+  docker cp my-node:/home/bitcoin2050/.bitcoin-2050/savings.copy savings.copy
 ```
+
+If the first command answers `No wallet is loaded`, nothing was copied: open the wallet, as above, and do it again. The second command takes the place of the `savings.copy` of this folder: give another name to the one that you have, and keep it until the new one is there.
 
 Whoever has this file can spend your coins, unless the wallet has a password. To put it back, in this node or in a new one, write it in the volume first:
 
@@ -151,7 +153,7 @@ docker exec my-node bitcoin2050-cli restorewallet savings /home/bitcoin2050/.bit
 
 `true` opens the wallet at each start. A wallet that has this name already is never replaced: to try your copy beside it, give another name. With two wallets open, say which one you speak to: `bitcoin2050-cli -rpcwallet=savings getbalance`.
 
-**Make a new copy often.** The node looks in its blocks for the payments that came since the copy, and by default it is only sure to keep those of the last two days. It refuses an older copy: `Prune: last wallet synchronisation goes beyond pruned data`. Your coins are not lost. Start a new node, on a new volume, and put the copy in it at once, before it has downloaded the chain: it reads each block for your wallet before it deletes it.
+**Make a new copy often.** The node looks in its blocks for the payments that came since the copy, and by default it is only sure to keep those of the last two days. It refuses an older copy: `Prune: last wallet synchronisation goes beyond pruned data`. Your coins are not lost. Start a new node, with another name and on a new volume, once the first is stopped, and put the copy in it at once, before it has downloaded the chain: it reads each block for your wallet before it deletes it.
 
 [Keep your wallet safe](wallet-safety.md) says the rest. `docker volume rm bitcoin2050` deletes them with everything else.
 
