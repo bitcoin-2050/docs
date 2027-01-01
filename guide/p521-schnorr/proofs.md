@@ -43,7 +43,7 @@ The proofs rest on these:
 ## The rest is tested
 
 - Signing and the making of keys.
-- The batch, and the modules `tweak`, `derivation`, `musig2`, `adaptor` and `frost`.
+- The batch, and the modules `tweak`, `derivation`, `musig2`, `adaptor`, `frost` and `bip`.
 - The wiping of secrets, and the time.
 
 No proof here speaks of the machine code, and none says that nobody can forge a signature. A large quantum computer can.

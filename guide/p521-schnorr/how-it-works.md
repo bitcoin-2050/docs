@@ -22,6 +22,12 @@ The format is the profile `libp521/v6`, the sixth draft of [libp521](https://git
 
 [Commitments](commitments.md) and the [signatures by some of the members](threshold.md) are not in the draft: these formats are ours.
 
+## The format of the draft BIP
+
+On 30 December 2026, the authors of Waystone published a format of their own for Bitcoin, [Schnorr Signatures for secp521r1](https://github.com/BitcoinWaystone/bips/pull/3). The module `bip` reads its keys, signs and verifies in it. The curve, the equation and the sizes are the same, 66 bytes for a key and 131 for a signature. The first byte and the hashes differ, so neither format accepts what the other one makes.
+
+The module is off unless you [ask for it](build.md#the-modules), and the format of libp521 stays the default one. Use one key with one format only. The functions and an example are in [docs/bip.md](https://github.com/bitcoin-2050/p521-schnorr/blob/main/docs/bip.md). It gives the results of every vector of the draft, at its commit `32ad5511`; a draft may still change. The [proof](proofs.md) is about the default format.
+
 ## How it is tested
 
 - A second version, in Python, was written from the text of the draft without looking at the C. Both give the same bytes, and refuse the same changed keys and signatures.

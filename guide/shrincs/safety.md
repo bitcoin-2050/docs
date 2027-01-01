@@ -38,7 +38,7 @@ Take the 48 bytes from the system, never from `rand()` nor from a clock. The BIP
 
 ## Copies of the secret
 
-- The library erases its own copies, and overwrites the stack that it used, 44 KiB with a margin. Built by GCC or Clang for x86-64 or 64-bit ARM, it zeroes the registers of the processor too; built by the compiler of Microsoft, it leaves them as they are. A test searches the stack and the registers for the secret after each call.
+- The library erases its own copies, and overwrites the stack that it used, 46 KiB with a margin. Built by GCC or Clang for x86-64 or 64-bit ARM, it zeroes the registers of the processor too; built by the compiler of Microsoft, it leaves them as they are. A test searches the stack and the registers for the secret after each call.
 - The 82 bytes of the key are in a buffer of yours: erase it with `shrincs_wipe`.
 - No library reaches the memory that the system writes to swap, or a crash dump.
 - Encrypt the key on the disk.

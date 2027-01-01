@@ -55,9 +55,11 @@ For whoever verifies, all of them mean the same: refuse.
 | Status | It means | Do |
 | --- | --- | --- |
 | `SECRET_KEY_WRONG_LENGTH` | it has not 66 bytes | check what you read |
-| `SECRET_KEY_NOT_BELOW_ORDER` | the number is too large | clear the 7 high bits of the first byte, or draw again |
+| `SECRET_KEY_NOT_BELOW_ORDER` | the number is too large | clear the 7 high bits of the first byte, or draw again; with `p521_schnorr_bip.h`, draw again |
 | `SECRET_KEY_ZERO` | zero, or a key that was cleared | read it again |
+| `SECRET_KEY_WRONG_FIRST_BYTE` | with `p521_schnorr_bip.h`, the format of the draft BIP: the first byte, `first_byte`, is neither `0x10` nor `0x14` | check that the key was made for this format |
 | `SIGN_SELF_VERIFICATION_FAILED` | the signature just made was wrong: the machine failed | do not trust this machine with the key |
+| `SIGN_MESSAGE_TOO_LONG` | with `p521_schnorr_bip.h`: the message, `length_bytes`, is longer than `P521_SCHNORR_BIP_SIGNED_MESSAGE_MAX_BYTES` | sign its hash |
 | `SIGN_NONCE_IS_ZERO` | one chance in 2^521 | it does not happen |
 | `COMPUTATION_FAULT`, from any function | a multiplication gave a point that is not on the curve, or a key changed in memory: the processor or the memory failed. Nothing is given out, and no key is made or written | read the key again from where you keep it, then try again; if it comes back, do not use this machine with the key |
 

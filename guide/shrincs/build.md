@@ -32,7 +32,7 @@ cmake -B build && cmake --build build && ctest --test-dir build
 cmake --install build
 ```
 
-Then `find_package(bitcoin2050_shrincs 1.0 CONFIG REQUIRED)` in CMake, or `pkg-config --cflags --libs bitcoin2050_shrincs`.
+Then `find_package(bitcoin2050_shrincs 1.0.1 CONFIG REQUIRED)` in CMake, or `pkg-config --cflags --libs bitcoin2050_shrincs`.
 
 ## The engine
 
@@ -44,7 +44,7 @@ Every function takes a `shrincs_engine`: what computes SHA-256. It changes the s
 
 ## The stack
 
-Give a thread that makes keys or signs the stack that the header names, `SHRINCS_STACK_BYTES`: 64 KiB, and 128 KiB on Windows, which counts by 64 KiB and keeps some for itself. A thread that also runs jobs of the library itself needs `SHRINCS_STACK_WITH_JOBS_BYTES`, 80 KiB, and 128 KiB on Windows. Linux gives no thread less than 128 KiB on 64-bit ARM. The library overwrites 44 KiB of it at the end, more than it uses, so that nothing of the secret stays.
+Give a thread that makes keys or signs the stack that the header names, `SHRINCS_STACK_BYTES`: 64 KiB, and 128 KiB on Windows, which counts by 64 KiB and keeps some for itself. A thread that also runs jobs of the library itself needs `SHRINCS_STACK_WITH_JOBS_BYTES`, 80 KiB, and 128 KiB on Windows. Linux gives no thread less than 128 KiB on 64-bit ARM. The library overwrites 46 KiB of it at the end, more than it uses, so that nothing of the secret stays.
 
 ## Where it was tried
 

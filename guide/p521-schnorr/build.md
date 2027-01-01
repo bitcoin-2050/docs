@@ -32,7 +32,7 @@ cmake -B build && cmake --build build && ctest --test-dir build
 cmake --install build
 ```
 
-Then `find_package(bitcoin2050_p521_schnorr 1.0)` in CMake, or `pkg-config --cflags --libs bitcoin2050_p521_schnorr`.
+Then `find_package(bitcoin2050_p521_schnorr 1.1.1)` in CMake, or `pkg-config --cflags --libs bitcoin2050_p521_schnorr`.
 
 ## The modules
 
@@ -45,6 +45,7 @@ Some parts are off unless you ask for them. Each has a header of its own:
 | [Signatures locked to a secret](adaptor.md) | `p521_schnorr_adaptor.h` | `-DP521_SCHNORR_MODULE_ADAPTOR` | `-DBITCOIN2050_P521_SCHNORR_MODULE_ADAPTOR=ON` |
 | [Data in a key](commitments.md) | `p521_schnorr_tweak.h` | `-DP521_SCHNORR_MODULE_TWEAK` | `-DBITCOIN2050_P521_SCHNORR_MODULE_TWEAK=ON` |
 | [A tree of keys](key-tree.md) | `p521_schnorr_derivation.h` | `-DP521_SCHNORR_MODULE_DERIVATION` | `-DBITCOIN2050_P521_SCHNORR_MODULE_DERIVATION=ON` |
+| [The format of the draft BIP](how-it-works.md#the-format-of-the-draft-bip) | `p521_schnorr_bip.h` | `-DP521_SCHNORR_MODULE_BIP` | `-DBITCOIN2050_P521_SCHNORR_MODULE_BIP=ON` |
 
 If you forget one, the program compiles and does not link.
 
