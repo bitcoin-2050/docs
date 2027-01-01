@@ -1,0 +1,68 @@
+# Copyright 2026 Mounir R'Quiba
+# SPDX-License-Identifier: Apache-2.0
+#
+# What must pass before a change is taken. Once a week too: the machines and their compilers change.
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '13 7 * * 6'
+  workflow_dispatch:
+
+# Nothing here writes to the repository, and no step is given a secret.
+permissions:
+  contents: read
+
+# A new commit on a branch stops the checks of the one before.
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  CARGO_INCREMENTAL: 0
+  CARGO_PROFILE_DEV_DEBUG: 0
+  CARGO_TERM_COLOR: never
+  # The pages that compute blocks are for a machine of one's own.
+  NO_MINING_HERE: 1
+
+jobs:
+  check:
+    name: pages, links and examples
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: docs
+          persist-credentials: false
+      - name: The repositories that the pages speak of, beside this one
+        run: |
+          address=https://github.com/bitcoin-2050
+          git clone --quiet "$address/node"
+          for name in block-codec block-files block-template compact-encoding consensus ipc mempool-cluster miniscript obfuscation p2p p521-schnorr-rs partial-archives primitives private-line script shrincs-rs snapshot swiftsync timed-stream utxo-store validation zmtp zstd; do
+            git clone --quiet "$address/$name" "crates/$name"
+          done
+          for name in p521-schnorr shrincs; do
+            git clone --quiet "$address/$name" "c-libraries/$name"
+            git clone --quiet "$address/$name-proofs" "proofs/$name-proofs"
+          done
+      - name: Rust, at the version of rust-toolchain.toml
+        working-directory: docs
+        run: rustup toolchain install --no-self-update
+      - name: mdBook, whose file is the one expected
+        run: |
+          archive=mdbook-v0.5.4-x86_64-unknown-linux-musl.tar.gz
+          curl --fail --silent --show-error --location --output "$RUNNER_TEMP/$archive" \
+            "https://github.com/rust-lang/mdBook/releases/download/v0.5.4/$archive"
+          echo "5222beabd3e37dc5be0d18ff99b79058469354db5c220153a1b92db5ba12be89  $RUNNER_TEMP/$archive" | sha256sum --check
+          tar -xzf "$RUNNER_TEMP/$archive" -C "$HOME/.cargo/bin" mdbook
+      - name: The site, every link and every example
+        working-directory: docs
+        run: ./check.sh
