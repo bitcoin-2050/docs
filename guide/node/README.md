@@ -10,7 +10,7 @@ On the real network, it keeps the recent blocks only: it takes up to 15 GB of di
 
 ## Install
 
-You build it from its source, with one command: see [Build it and run it](run-it.md). It runs on Linux, macOS and Windows.
+You build it from its source, with one command: see [Build it and run it](run-it.md). It runs on Linux, macOS and Windows. With [Docker or Kubernetes](docker.md), there is nothing to build.
 
 ## What you can do
 
@@ -18,6 +18,7 @@ You build it from its source, with one command: see [Build it and run it](run-it
 | --- | --- |
 | try it now, without downloading the chain | [Build it and run it](run-it.md) |
 | follow the real network | [The first start](first-start.md) |
+| run it in a container, or on a Raspberry Pi | [Docker and Kubernetes](docker.md) |
 | change a setting, or know what is on your disk | [Settings](settings.md), [What it keeps on the disk](disk.md) |
 | hide where your node is | [Go through Tor](tor.md) |
 | have peers on other networks than the internet | [Reach peers on I2P and CJDNS](i2p-cjdns.md) |

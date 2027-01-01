@@ -10,6 +10,7 @@
 - [Bitcoin 2050](node/README.md)
   - [Build it and run it](node/run-it.md)
   - [The first start](node/first-start.md)
+  - [Docker and Kubernetes](node/docker.md)
   - [Settings](node/settings.md)
   - [Make a chain of your own](node/your-own-chain.md)
   - [What it keeps on the disk](node/disk.md)

@@ -18,6 +18,7 @@ First version: the guide to the node and to its libraries in Rust and in C, 244 
 - [Bitcoin 2050](guide/node/README.md)
   - [Build it and run it](guide/node/run-it.md)
   - [The first start](guide/node/first-start.md)
+  - [Docker and Kubernetes](guide/node/docker.md)
   - [Settings](guide/node/settings.md)
   - [Make a chain of your own](guide/node/your-own-chain.md)
   - [What it keeps on the disk](guide/node/disk.md)
