@@ -1,5 +1,7 @@
 # Bitcoin 2050 documentation
 
+[![tests](https://github.com/bitcoin-2050/docs/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/bitcoin-2050/docs/actions/workflows/tests.yml) [![license](https://img.shields.io/badge/license-Apache--2.0-blue)](https://github.com/bitcoin-2050/docs/blob/main/LICENSE)
+
 ![The guide to Bitcoin 2050: the node and its libraries in Rust and in C, one section for each, in plain Markdown.](https://bitcoin2050.org/pictures/docs/cover.svg)
 
 The guide to Bitcoin 2050: the node, and its libraries in Rust and in C, one section for each. Read it [here](guide/README.md): the pages are plain Markdown, and [SUMMARY.md](guide/SUMMARY.md) lists them in order.
